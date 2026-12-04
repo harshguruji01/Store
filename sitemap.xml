@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://store.webguruji.online/</loc></url>
   <url><loc>https://store.webguruji.online/store.html</loc></url>
@@ -34,5 +34,10 @@
   <url><loc>https://store.webguruji.online/disclaimer/</loc></url>
   <url><loc>https://store.webguruji.online/cookie-policy/</loc></url>
   <url><loc>https://store.webguruji.online/contact/</loc></url>
+  <url><loc>https://store.webguruji.online/adminapkupload.html</loc></url>
+  <url><loc>https://store.webguruji.online/dashboard.html</loc></url>
+  <url><loc>https://store.webguruji.online/forgot-password.html</loc></url>
+  <url><loc>https://store.webguruji.online/login.html</loc></url>
+  <url><loc>https://store.webguruji.online/settings.html</loc></url>
+  <url><loc>https://store.webguruji.online/signup.html</loc></url>
 </urlset>
-
