@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/error-shield.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Android Games — GuruStore</title>
+  <meta name="description" content="Explore reviewed Android games on GuruStore across Action, Adventure, Arcade, Casual, Sports, and Strategy categories.">
+  <link rel="canonical" href="https://store.webguruji.online/games/">
+  <link rel="icon" type="image/png" href="/store.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/gurustore.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="gs-body">
+  <div id="gs-header-mount"></div>
+
+  <main class="gs-container" style="padding-top:32px; padding-bottom:48px;">
+    <div class="gs-section-head">
+      <div>
+        <h1 style="margin:0 0 6px; font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800;">Android Games</h1>
+        <p class="gs-section-desc">Action, Adventure, Arcade, Casual, Sports, and Strategy games reviewed for safety.</p>
+      </div>
+      <span class="gs-badge verified" id="catalog-total-count" style="font-size:0.85rem; padding:6px 14px;">0 Published Games</span>
+    </div>
+
+    <section class="gs-panel" style="margin-bottom:24px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+        <div>
+          <label class="gs-label" for="catalog-search">Search Games</label>
+          <input type="search" id="catalog-search" class="gs-input" placeholder="Game title or developer...">
+        </div>
+        <div>
+          <label class="gs-label" for="filter-category">Game Genre</label>
+          <select id="filter-category" class="gs-select"></select>
+        </div>
+        <div>
+          <label class="gs-label" for="filter-sort">Sort By</label>
+          <select id="filter-sort" class="gs-select">
+            <option value="latest">Latest Added</option>
+            <option value="updated">Recently Updated</option>
+            <option value="downloads">Most Downloaded</option>
+            <option value="rating">Highest Rated</option>
+            <option value="alpha">Alphabetical</option>
+            <option value="featured">Editor's Choice</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button type="button" id="btn-clear-filters" class="gs-btn-outline" style="width:100%;">Clear Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="catalog-grid"></div>
+    <div id="catalog-pagination"></div>
+  </main>
+
+  <div id="gs-footer-mount"></div>
+  <script type="module">
+    import { initCatalogPage } from '/js/catalog-page.js';
+    document.addEventListener('DOMContentLoaded', () => initCatalogPage({ mode: 'games' }));
+  </script>
+  <script src="/maintenance-guard.js" defer></script>
+</body>
+</html>

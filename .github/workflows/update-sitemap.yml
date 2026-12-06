@@ -1,0 +1,79 @@
+name: Auto-Update GuruStore Sitemap
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate sitemap.xml from Supabase store_apps
+        run: |
+          python3 - << 'EOF'
+          import json, urllib.request, urllib.parse, datetime
+
+          SUPABASE_URL = "https://wumdbpyhpblvgjttsbpv.supabase.co"
+          SUPABASE_KEY = "sb_publishable_xLqKY9N62MXb6ELG-5trig_RlJs_n-l"
+
+          req = urllib.request.Request(
+              f"{SUPABASE_URL}/rest/v1/store_apps?select=id,slug,status,is_quarantined,updated_at,published_at,created_at&status=eq.Published&order=updated_at.desc",
+              headers={
+                  "apikey": SUPABASE_KEY,
+                  "Authorization": f"Bearer {SUPABASE_KEY}",
+              },
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              apps = json.loads(resp.read().decode("utf-8"))
+
+          today = datetime.date.today().isoformat()
+          static_urls = [
+              ("https://store.webguruji.online/", "daily", "1.0"),
+              ("https://store.webguruji.online/apps/", "daily", "0.9"),
+              ("https://store.webguruji.online/games/", "daily", "0.9"),
+              ("https://store.webguruji.online/categories/", "weekly", "0.8"),
+              ("https://store.webguruji.online/developers/", "weekly", "0.7"),
+              ("https://store.webguruji.online/upload/", "monthly", "0.7"),
+              ("https://store.webguruji.online/news/", "weekly", "0.6"),
+              ("https://store.webguruji.online/about/", "monthly", "0.5"),
+              ("https://store.webguruji.online/contact/", "monthly", "0.5"),
+              ("https://store.webguruji.online/privacy-policy/", "monthly", "0.4"),
+              ("https://store.webguruji.online/terms/", "monthly", "0.4"),
+              ("https://store.webguruji.online/disclaimer/", "monthly", "0.4"),
+              ("https://store.webguruji.online/cookie-policy/", "monthly", "0.4"),
+          ]
+
+          lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+          for loc, freq, prio in static_urls:
+              lines.append(f"  <url><loc>{loc}</loc><lastmod>{today}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>")
+
+          for app in apps:
+              if app.get("status") != "Published" or app.get("is_quarantined") is True:
+                  continue
+              slug = app.get("slug") or app.get("id")
+              if not slug:
+                  continue
+              lastmod = str(app.get("updated_at") or app.get("published_at") or app.get("created_at") or today)[:10]
+              loc = f"https://store.webguruji.online/app/?slug={urllib.parse.quote(str(slug))}"
+              lines.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>")
+
+          lines.append("</urlset>")
+          with open("sitemap.xml", "w", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          print(f"Generated sitemap.xml with {len(apps)} published apps.")
+          EOF
+
+      - name: Commit updated sitemap.xml if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git diff --cached --quiet || git commit -m "chore(seo): auto-update sitemap.xml"
+          git push

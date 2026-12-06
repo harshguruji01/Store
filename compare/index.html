@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/error-shield.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Applications — GuruStore</title>
+  <meta name="description" content="Compare Android applications side-by-side on GuruStore by version, size, compatibility, features, and verified status.">
+  <link rel="canonical" href="https://store.webguruji.online/compare/">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/store.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/gurustore.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="gs-body">
+  <div id="gs-header-mount"></div>
+  <main class="gs-container" style="padding-top:32px; padding-bottom:56px;">
+    <div class="gs-section-head">
+      <div>
+        <h1 style="margin:0 0 6px; font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800;">Application Comparison</h1>
+        <p class="gs-section-desc">Compare two or more published applications side-by-side using real catalog metadata.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <select id="compare-picker" class="gs-select" style="width:auto; min-width:220px;"></select>
+        <button type="button" id="btn-clear-compare" class="gs-btn-danger-outline">Clear Comparison</button>
+      </div>
+    </div>
+    <div id="compare-table-mount"></div>
+  </main>
+  <div id="gs-footer-mount"></div>
+  <script type="module" src="/js/compare-page.js"></script>
+  <script src="/maintenance-guard.js" defer></script>
+</body>
+</html>

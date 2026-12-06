@@ -1,43 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://store.webguruji.online/</loc></url>
-  <url><loc>https://store.webguruji.online/store.html</loc></url>
-  <url><loc>https://store.webguruji.online/store-detail.html</loc></url>
-  <url><loc>https://store.webguruji.online/app.html</loc></url>
-  <url><loc>https://store.webguruji.online/owner.html</loc></url>
-  <url><loc>https://store.webguruji.online/data/apps.json</loc></url>
-  <url><loc>https://store.webguruji.online/store.html?category=Game</loc></url>
-  <url><loc>https://store.webguruji.online/store.html?category=Apps</loc></url>
-  <url><loc>https://store.webguruji.online/store.html?category=Software</loc></url>
-  <url><loc>https://store.webguruji.online/store.html?category=AI</loc></url>
-  <url><loc>https://store.webguruji.online/store-detail.html?slug=chess</loc></url>
-  <url><loc>https://store.webguruji.online/app.html?slug=chess</loc></url>
-  <url><loc>https://store.webguruji.online/store-detail.html?slug=chatbase</loc></url>
-  <url><loc>https://store.webguruji.online/app.html?slug=chatbase</loc></url>
-  <url><loc>https://store.webguruji.online/store-detail.html?slug=hp-tube</loc></url>
-  <url><loc>https://store.webguruji.online/app.html?slug=hp-tube</loc></url>
-  <url><loc>https://store.webguruji.online/store-detail.html?slug=system-service</loc></url>
-  <url><loc>https://store.webguruji.online/app.html?slug=system-service</loc></url>
-  <url><loc>https://store.webguruji.online/store-detail.html?slug=aurora-store</loc></url>
-  <url><loc>https://store.webguruji.online/app.html?slug=aurora-store</loc></url>
-  <url><loc>https://store.webguruji.online/store-detail.html?slug=perplexity-ai-installer</loc></url>
-  <url><loc>https://store.webguruji.online/app.html?slug=perplexity-ai-installer</loc></url>
-  <url><loc>https://store.webguruji.online/store-detail.html?slug=bluestacks-installer</loc></url>
-  <url><loc>https://store.webguruji.online/app.html?slug=bluestacks-installer</loc></url>
-  <url><loc>https://store.webguruji.online/store-detail.html?slug=comet</loc></url>
-  <url><loc>https://store.webguruji.online/app.html?slug=comet</loc></url>
-  <url><loc>https://store.webguruji.online/store-detail.html?slug=hermes-ai-agent</loc></url>
-  <url><loc>https://store.webguruji.online/app.html?slug=hermes-ai-agent</loc></url>
+  <url><loc>https://store.webguruji.online/explore/</loc></url>
+  <url><loc>https://store.webguruji.online/apps/</loc></url>
+  <url><loc>https://store.webguruji.online/games/</loc></url>
+  <url><loc>https://store.webguruji.online/collections/</loc></url>
+  <url><loc>https://store.webguruji.online/categories/</loc></url>
+  <url><loc>https://store.webguruji.online/compare/</loc></url>
+  <url><loc>https://store.webguruji.online/developers/</loc></url>
+  <url><loc>https://store.webguruji.online/upload/</loc></url>
+  <url><loc>https://store.webguruji.online/news/</loc></url>
   <url><loc>https://store.webguruji.online/about/</loc></url>
+  <url><loc>https://store.webguruji.online/contact/</loc></url>
   <url><loc>https://store.webguruji.online/privacy-policy/</loc></url>
   <url><loc>https://store.webguruji.online/terms/</loc></url>
   <url><loc>https://store.webguruji.online/disclaimer/</loc></url>
   <url><loc>https://store.webguruji.online/cookie-policy/</loc></url>
-  <url><loc>https://store.webguruji.online/contact/</loc></url>
-  <url><loc>https://store.webguruji.online/adminapkupload.html</loc></url>
-  <url><loc>https://store.webguruji.online/dashboard.html</loc></url>
-  <url><loc>https://store.webguruji.online/forgot-password.html</loc></url>
-  <url><loc>https://store.webguruji.online/login.html</loc></url>
-  <url><loc>https://store.webguruji.online/settings.html</loc></url>
-  <url><loc>https://store.webguruji.online/signup.html</loc></url>
 </urlset>

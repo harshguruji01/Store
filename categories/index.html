@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/error-shield.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories — GuruStore</title>
+  <meta name="description" content="Browse all 20 Android application and game categories on GuruStore.">
+  <link rel="canonical" href="https://store.webguruji.online/categories/">
+  <link rel="icon" type="image/png" href="/store.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/gurustore.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="gs-body">
+  <div id="gs-header-mount"></div>
+
+  <main class="gs-container" style="padding-top:32px; padding-bottom:48px;">
+    <div class="gs-section-head">
+      <div>
+        <h1 style="margin:0 0 6px; font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800;">Application Categories</h1>
+        <p class="gs-section-desc">Explore 20 organized categories across Android apps and games.</p>
+      </div>
+      <a href="/apps/" class="gs-btn-outline">Browse All Apps</a>
+    </div>
+
+    <div id="categories-grid" class="gs-grid"></div>
+  </main>
+
+  <div id="gs-footer-mount"></div>
+  <script type="module">
+    import { initGuruStoreShell, fetchCategoriesWithCounts, escapeHtml } from '/js/gurustore-core.js';
+    document.addEventListener('DOMContentLoaded', async () => {
+      initGuruStoreShell('categories');
+      const categories = await fetchCategoriesWithCounts();
+      const grid = document.getElementById('categories-grid');
+      grid.innerHTML = categories.map(c => `
+        <a href="/apps/?category=${encodeURIComponent(c.name)}" class="gs-card">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:1.75rem;">${c.icon || '📱'}</span>
+            <span class="gs-badge category">${escapeHtml(c.group || 'App')}</span>
+          </div>
+          <div>
+            <h2 style="margin:0 0 4px; font-size:1.08rem; font-weight:700;">${escapeHtml(c.name)}</h2>
+            <p style="margin:0; font-size:0.84rem; color:var(--gs-text-muted);">${escapeHtml(c.description || '')}</p>
+          </div>
+          <div class="gs-card-meta">
+            <span>${c.count} ${c.count === 1 ? 'App' : 'Apps'}</span>
+            <span style="color:var(--gs-accent); font-weight:600;">Explore &rarr;</span>
+          </div>
+        </a>
+      `).join('');
+    });
+  </script>
+  <script src="/maintenance-guard.js" defer></script>
+</body>
+</html>

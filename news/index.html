@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/error-shield.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News &amp; Updates — GuruStore</title>
+  <meta name="description" content="Platform announcements, security standards, and marketplace updates from GuruStore.">
+  <link rel="canonical" href="https://store.webguruji.online/news/">
+  <link rel="icon" type="image/png" href="/store.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/gurustore.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="gs-body">
+  <div id="gs-header-mount"></div>
+
+  <main class="gs-container" style="padding-top:32px; padding-bottom:48px;">
+    <div class="gs-section-head">
+      <div>
+        <h1 style="margin:0 0 6px; font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800;">News &amp; Updates</h1>
+        <p class="gs-section-desc">Official GuruStore marketplace announcements and release policies.</p>
+      </div>
+    </div>
+
+    <div style="display:grid; gap:16px;">
+      <article class="gs-panel">
+        <span class="gs-badge verified" style="margin-bottom:10px;">Platform Relaunch</span>
+        <h2 style="margin:0 0 8px; font-size:1.25rem;">GuruStore Rebuilt from the Ground Up</h2>
+        <p style="margin:0 0 10px; color:var(--gs-text-muted);">GuruStore has been rebuilt into a clean, security-first Android APK marketplace with a 50 MB upload portal, SHA-256 verification, quarantine workflow, and integrated Master Admin review.</p>
+        <a href="/upload/" class="gs-btn-outline">Submit an Application &rarr;</a>
+      </article>
+      <article class="gs-panel">
+        <span class="gs-badge category" style="margin-bottom:10px;">Security Policy</span>
+        <h2 style="margin:0 0 8px; font-size:1.25rem;">Mandatory Pre-Publication Review &amp; Quarantine</h2>
+        <p style="margin:0; color:var(--gs-text-muted);">Every APK uploaded to GuruStore undergoes structure inspection, SHA-256 checksum generation, quarantine isolation, and human administrator review before becoming publicly downloadable.</p>
+      </article>
+    </div>
+  </main>
+
+  <div id="gs-footer-mount"></div>
+  <script type="module">
+    import { initGuruStoreShell } from '/js/gurustore-core.js';
+    document.addEventListener('DOMContentLoaded', () => initGuruStoreShell('news'));
+  </script>
+  <script src="/maintenance-guard.js" defer></script>
+</body>
+</html>

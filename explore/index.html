@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/error-shield.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Smart Discovery — GuruStore</title>
+  <meta name="description" content="GuruStore — Discover More. Explore Better. Smart Android application discovery across trending, games, essential tools, and hidden gems.">
+  <link rel="canonical" href="https://store.webguruji.online/explore/">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/store.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/gurustore.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="gs-body">
+  <div id="gs-header-mount"></div>
+  <main class="gs-container" style="padding-top:32px; padding-bottom:56px;">
+    <div class="gs-section-head">
+      <div>
+        <h1 style="margin:0 0 6px; font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800;">Explore GuruStore</h1>
+        <p class="gs-section-desc">GuruStore — Discover More. Explore Better. 100% real-database discovery.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/collections/" class="gs-btn-outline">Collections</a>
+        <a href="/compare/" class="gs-btn-primary">Compare Apps</a>
+      </div>
+    </div>
+
+    <section class="gs-section"><h2 class="gs-section-title">Recommended Applications</h2><div id="exp-recommended"></div></section>
+    <section class="gs-section"><h2 class="gs-section-title">Trending Applications</h2><div id="exp-trending"></div></section>
+    <section class="gs-section"><h2 class="gs-section-title">Popular Games</h2><div id="exp-games"></div></section>
+    <section class="gs-section"><h2 class="gs-section-title">Newly Added Applications</h2><div id="exp-new"></div></section>
+    <section class="gs-section"><h2 class="gs-section-title">Recently Updated Applications</h2><div id="exp-updated"></div></section>
+    <section class="gs-section"><h2 class="gs-section-title">Editor's Choice</h2><div id="exp-editors"></div></section>
+    <section class="gs-section"><h2 class="gs-section-title">Essential Android Applications</h2><div id="exp-essential"></div></section>
+    <section class="gs-section"><h2 class="gs-section-title">Hidden Gems</h2><div id="exp-gems"></div></section>
+    <section class="gs-section"><h2 class="gs-section-title">Popular Categories</h2><div id="exp-categories" class="gs-grid"></div></section>
+    <section class="gs-section"><h2 class="gs-section-title">Most Downloaded Applications</h2><div id="exp-most-dl"></div></section>
+  </main>
+  <div id="gs-footer-mount"></div>
+  <script type="module" src="/js/explore-page.js"></script>
+  <script src="/maintenance-guard.js" defer></script>
+</body>
+</html>

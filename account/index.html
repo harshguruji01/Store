@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/error-shield.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Developer &amp; User Dashboard — GuruStore</title>
+  <link rel="icon" type="image/png" href="/store.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/gurustore.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .acc-layout { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start; }
+    .acc-sidebar { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 88px; }
+    .acc-tab-btn { text-align: left; padding: 10px 14px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--gs-text-muted); font-weight: 600; font-size: 0.9rem; }
+    .acc-tab-btn:hover, .acc-tab-btn.active { background: var(--gs-surface); border-color: var(--gs-border); color: var(--gs-text); }
+    .acc-tab-btn.active { border-color: var(--gs-accent); color: var(--gs-accent); }
+    @media (max-width: 900px) {
+      .acc-layout { grid-template-columns: 1fr !important; }
+      .acc-sidebar { position: static; flex-direction: row; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body class="gs-body">
+  <div id="gs-header-mount"></div>
+
+  <main class="gs-container" style="padding-top:32px; padding-bottom:56px;">
+    <div id="account-auth-gate" class="gs-panel" style="display:none; text-align:center; max-width:520px; margin:40px auto;">
+      <h1 style="margin:0 0 8px; font-size:1.5rem;">Sign In Required</h1>
+      <p style="color:var(--gs-text-muted); margin:0 0 18px;">Sign in to access your GuruStore Developer &amp; User Dashboard.</p>
+      <a href="/login.html" class="gs-btn-primary">Sign In to GuruStore</a>
+    </div>
+
+    <div id="account-shell" class="acc-layout" style="display:none;">
+      <aside class="gs-panel acc-sidebar" aria-label="Account Navigation">
+        <button type="button" class="acc-tab-btn active" data-acc-tab="overview">1. Overview</button>
+        <button type="button" class="acc-tab-btn" data-acc-tab="profile">2. My Profile</button>
+        <button type="button" class="acc-tab-btn" data-acc-tab="apps">3. My Applications</button>
+        <a href="/upload/" class="acc-tab-btn">4. Upload New APK</a>
+        <button type="button" class="acc-tab-btn" data-acc-tab="submissions">5. Submission History</button>
+        <button type="button" class="acc-tab-btn" data-acc-tab="downloads">6. Download History</button>
+        <button type="button" class="acc-tab-btn" data-acc-tab="reviews">7. Reviews</button>
+        <button type="button" class="acc-tab-btn" data-acc-tab="notifications">8. Notifications</button>
+        <button type="button" class="acc-tab-btn" data-acc-tab="security">9. Security</button>
+        <a href="/settings.html" class="acc-tab-btn">10. Account Settings</a>
+      </aside>
+
+      <div>
+        <section id="acc-overview" class="acc-pane">
+          <h1 style="margin:0 0 16px; font-size:1.6rem; font-weight:800;">Developer &amp; Account Overview</h1>
+          <div id="acc-overview-stats" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:14px;"></div>
+        </section>
+
+        <section id="acc-profile" class="acc-pane" style="display:none;">
+          <h2 style="margin:0 0 16px;">My Profile</h2>
+          <div id="acc-profile-card" class="gs-panel"></div>
+        </section>
+
+        <section id="acc-apps" class="acc-pane" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h2 style="margin:0;">My Applications</h2>
+            <a href="/upload/" class="gs-btn-primary">Upload New APK</a>
+          </div>
+          <div id="acc-my-apps-list" style="display:grid; gap:12px;"></div>
+        </section>
+
+        <section id="acc-submissions" class="acc-pane" style="display:none;">
+          <h2 style="margin:0 0 16px;">Submission History</h2>
+          <div id="acc-submissions-list" class="gs-panel" style="display:grid; gap:10px;"></div>
+        </section>
+
+        <section id="acc-downloads" class="acc-pane" style="display:none;">
+          <h2 style="margin:0 0 16px;">Download History</h2>
+          <div id="acc-downloads-list" class="gs-panel" style="display:grid; gap:10px;"></div>
+        </section>
+
+        <section id="acc-reviews" class="acc-pane" style="display:none;">
+          <h2 style="margin:0 0 16px;">My Reviews</h2>
+          <div id="acc-reviews-list" class="gs-panel" style="display:grid; gap:10px;"></div>
+        </section>
+
+        <section id="acc-notifications" class="acc-pane" style="display:none;">
+          <h2 style="margin:0 0 16px;">Notifications</h2>
+          <div id="acc-notifications-list" class="gs-panel" style="display:grid; gap:10px;"></div>
+        </section>
+
+        <section id="acc-security" class="acc-pane" style="display:none;">
+          <h2 style="margin:0 0 16px;">Security &amp; Session</h2>
+          <div class="gs-panel" style="display:grid; gap:14px;">
+            <p style="margin:0; color:var(--gs-text-muted);">Manage your password, active session, and authentication security.</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="/forgot-password.html" class="gs-btn-outline">Reset Password</a>
+              <button type="button" id="acc-logout-btn" class="gs-btn-danger-outline">Secure Logout</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="gs-footer-mount"></div>
+  <script type="module" src="/js/account-dashboard.js"></script>
+  <script src="/maintenance-guard.js" defer></script>
+</body>
+</html>

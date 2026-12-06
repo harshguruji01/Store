@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/error-shield.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Android Apps Catalog — GuruStore</title>
+  <meta name="description" content="Browse all published Android applications on GuruStore. Filter by category, compatibility, file size, developer, and verified status.">
+  <link rel="canonical" href="https://store.webguruji.online/apps/">
+  <link rel="icon" type="image/png" href="/store.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/gurustore.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="gs-body">
+  <div id="gs-header-mount"></div>
+
+  <main class="gs-container" style="padding-top:32px; padding-bottom:48px;">
+    <div class="gs-section-head">
+      <div>
+        <h1 style="margin:0 0 6px; font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800;">Android Applications Catalog</h1>
+        <p class="gs-section-desc">Only security-reviewed, approved, and published applications appear in public results.</p>
+      </div>
+      <span class="gs-badge verified" id="catalog-total-count" style="font-size:0.85rem; padding:6px 14px;">0 Published Applications</span>
+    </div>
+
+    <section class="gs-panel" style="margin-bottom:24px;" aria-label="Catalog Filters">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+        <div>
+          <label class="gs-label" for="catalog-search">Search</label>
+          <input type="search" id="catalog-search" class="gs-input" placeholder="App name, developer...">
+        </div>
+        <div>
+          <label class="gs-label" for="filter-category">Category</label>
+          <select id="filter-category" class="gs-select"></select>
+        </div>
+        <div>
+          <label class="gs-label" for="filter-sort">Sort By</label>
+          <select id="filter-sort" class="gs-select">
+            <option value="latest">Latest Added</option>
+            <option value="updated">Recently Updated</option>
+            <option value="downloads">Most Downloaded</option>
+            <option value="rating">Highest Rated</option>
+            <option value="alpha">Alphabetical</option>
+            <option value="featured">Editor's Choice</option>
+          </select>
+        </div>
+        <div>
+          <label class="gs-label" for="filter-platform">Platform</label>
+          <select id="filter-platform" class="gs-select">
+            <option value="">All Platforms</option>
+            <option value="Android">Android</option>
+            <option value="Windows">Windows</option>
+            <option value="Web">Web</option>
+          </select>
+        </div>
+        <div>
+          <label class="gs-label" for="filter-min-size">Min Size (MB)</label>
+          <input type="number" id="filter-min-size" class="gs-input" min="0" max="50" step="0.5" placeholder="0">
+        </div>
+        <div>
+          <label class="gs-label" for="filter-max-size">Max Size (MB)</label>
+          <input type="number" id="filter-max-size" class="gs-input" min="0" max="50" step="0.5" placeholder="50">
+        </div>
+        <div>
+          <label class="gs-label" for="filter-android">Min Android</label>
+          <select id="filter-android" class="gs-select">
+            <option value="">Any Android</option>
+            <option value="5.0">Android 5.0+</option>
+            <option value="6.0">Android 6.0+</option>
+            <option value="8.0">Android 8.0+</option>
+            <option value="10">Android 10+</option>
+            <option value="12">Android 12+</option>
+          </select>
+        </div>
+        <div>
+          <label class="gs-label" for="filter-license">License</label>
+          <select id="filter-license" class="gs-select">
+            <option value="">All</option>
+            <option value="Free">Free</option>
+            <option value="Paid">Paid</option>
+          </select>
+        </div>
+        <div>
+          <label class="gs-label" for="filter-developer">Developer</label>
+          <input type="text" id="filter-developer" class="gs-input" placeholder="Developer name">
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid var(--gs-border);">
+        <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.88rem; cursor:pointer;">
+          <input type="checkbox" id="filter-verified">
+          <span>Verified Publishers Only</span>
+        </label>
+        <button type="button" id="btn-clear-filters" class="gs-btn-outline" style="padding:6px 14px; font-size:0.82rem;">Clear Filters</button>
+      </div>
+    </section>
+
+    <div id="catalog-grid"></div>
+    <div id="catalog-pagination"></div>
+  </main>
+
+  <div id="gs-footer-mount"></div>
+  <script type="module">
+    import { initCatalogPage } from '/js/catalog-page.js';
+    document.addEventListener('DOMContentLoaded', () => initCatalogPage({ mode: 'apps' }));
+  </script>
+  <script src="/maintenance-guard.js" defer></script>
+</body>
+</html>
