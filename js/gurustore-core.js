@@ -283,8 +283,10 @@ export function initGuruStoreShell(activeKey = 'home') {
         <div class="gs-container gs-header-inner">
           <a href="/" class="gs-brand" aria-label="GuruStore Home">
             <img src="/store.png?v=2" alt="GuruStore logo">
-            <span>GuruStore</span>
-            <span class="gs-brand-badge">APK</span>
+            <div style="display:flex; flex-direction:column; line-height:1.15;">
+              <span style="display:inline-flex; align-items:center; gap:6px;">GuruStore <span class="gs-brand-badge">APK</span></span>
+              <span class="gs-hide-sm" style="font-size:0.68rem; font-weight:600; color:var(--gs-cyan); letter-spacing:0.02em;">Discover More. Explore Better.</span>
+            </div>
           </a>
 
           <nav class="gs-nav" aria-label="Primary navigation">
@@ -304,8 +306,10 @@ export function initGuruStoreShell(activeKey = 'home') {
             <button type="button" class="gs-icon-btn" id="gs-theme-toggle" aria-label="Toggle Light/Dark Theme" title="Switch Theme">
               <span id="gs-theme-icon">${savedTheme === 'light' ? '🌙' : '☀️'}</span>
             </button>
-            <button type="button" class="gs-icon-btn" id="gs-open-search" aria-label="Search applications" title="Search apps">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <button type="button" class="gs-search-pill" id="gs-open-search" aria-label="Search applications" title="Search apps">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span class="gs-hide-sm">Search</span>
+              <kbd class="gs-kbd gs-hide-sm">Ctrl K</kbd>
             </button>
             <a href="/saved/" class="gs-icon-btn gs-hide-sm" title="Saved Apps" aria-label="Saved Applications" style="position:relative;">
               <span>♡</span>
@@ -369,6 +373,16 @@ export function initGuruStoreShell(activeKey = 'home') {
     footerMount.innerHTML = `
       <footer class="gs-footer">
         <div class="gs-container">
+          <div class="gs-footer-cta">
+            <div>
+              <div style="font-weight:800; font-size:1.1rem; margin-bottom:4px;">Distribute Your Android APK on GuruStore</div>
+              <div style="color:var(--gs-text-muted); font-size:0.86rem;">Up to 50 MB per APK &middot; Automatic manifest, permissions &amp; SHA-256 verification.</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="/explore/" class="gs-btn-outline">Explore Store</a>
+              <a href="/upload/" class="gs-btn-primary">Upload APK &rarr;</a>
+            </div>
+          </div>
           <div class="gs-footer-grid">
             <div>
               <a href="/" class="gs-brand" style="margin-bottom:12px;">
@@ -483,7 +497,13 @@ export function initGuruStoreShell(activeKey = 'home') {
   document.getElementById('gs-open-search')?.addEventListener('click', openSearch);
   document.getElementById('gs-close-search')?.addEventListener('click', closeSearch);
   searchModal?.addEventListener('click', (e) => { if (e.target === searchModal) closeSearch(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeSearch(); closeDrawer(); } });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    }
+    if (e.key === 'Escape') { closeSearch(); closeDrawer(); }
+  });
 
   searchInput?.addEventListener('input', async () => {
     if (cachedSearchApps === null) cachedSearchApps = await fetchPublishedApps();
