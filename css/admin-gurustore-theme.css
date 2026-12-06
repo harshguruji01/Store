@@ -1,0 +1,111 @@
+/* ==========================================================================
+   GURUSTORE THEME FOR MASTER ADMIN PANEL
+   Matches GuruStore's Deep Navy + Electric Blue + Cyan + Violet UI
+   ========================================================================== */
+
+body {
+  background: #060913 !important;
+  color: #f8fafc !important;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.master-modal,
+.master-command-container,
+.admin-shell,
+.cc-shell {
+  background: #0c1222 !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+.master-modal-header {
+  background: rgba(6, 9, 19, 0.9) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+  backdrop-filter: blur(16px);
+}
+
+.master-modal-tabs {
+  background: #060913 !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
+  padding: 10px 16px !important;
+  gap: 6px !important;
+}
+
+.master-tab-btn {
+  border-radius: 999px !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  background: #111a2e !important;
+  color: #94a3b8 !important;
+  font-weight: 600 !important;
+  transition: all 0.18s ease !important;
+}
+
+.master-tab-btn:hover {
+  color: #f8fafc !important;
+  border-color: rgba(59, 130, 246, 0.45) !important;
+  background: #17233d !important;
+}
+
+.master-tab-btn.active {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6) !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35) !important;
+}
+
+.master-table-card,
+.pane-toolbar {
+  background: #111a2e !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  border-radius: 14px !important;
+}
+
+.master-table thead th {
+  background: #0c1222 !important;
+  color: #94a3b8 !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+}
+
+.master-table tbody tr:hover {
+  background: #17233d !important;
+}
+
+.filter-chip {
+  border-radius: 999px !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  background: #0c1222 !important;
+  color: #94a3b8 !important;
+}
+
+.filter-chip.active {
+  background: rgba(59, 130, 246, 0.18) !important;
+  border-color: #3b82f6 !important;
+  color: #60a5fa !important;
+}
+
+.btn-action-primary {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6) !important;
+  border: 1px solid #3b82f6 !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.28) !important;
+}
+
+.btn-action-secondary {
+  background: transparent !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  border-radius: 10px !important;
+  color: #f8fafc !important;
+}
+
+.btn-action-secondary:hover {
+  border-color: #06b6d4 !important;
+  color: #06b6d4 !important;
+}
+
+.btn-action-danger {
+  background: rgba(239, 68, 68, 0.12) !important;
+  border: 1px solid rgba(239, 68, 68, 0.45) !important;
+  border-radius: 10px !important;
+  color: #fca5a5 !important;
+}

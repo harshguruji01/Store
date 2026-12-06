@@ -24,6 +24,72 @@ let selectedPromoFile = null;
 let currentStep = 1;
 let uploadCancelled = false;
 
+let isVerifiedDeveloper = false;
+
+async function checkDeveloperUploadAccess(user, profile) {
+  const authNotice = document.getElementById('upload-auth-notice');
+  const gate = document.getElementById('dev-verify-gate');
+  const wizard = document.getElementById('upload-wizard-container');
+  const statusBox = document.getElementById('dev-verify-status-box');
+  const form = document.getElementById('dev-verify-form');
+
+  isVerifiedDeveloper = false;
+
+  if (!user) {
+    if (authNotice) authNotice.style.display = 'block';
+    if (gate) gate.style.display = 'none';
+    if (wizard) wizard.style.display = 'none';
+    return false;
+  }
+
+  if (authNotice) authNotice.style.display = 'none';
+
+  const isOwner = (user.email || '').toLowerCase() === 'harshguruji01@gmail.com';
+  let approved = isOwner || profile?.golden_tick === true;
+  let existingReq = null;
+
+  if (!approved) {
+    try {
+      const { data } = await supabase
+        .from('developer_verifications')
+        .select('*')
+        .eq('user_id', user.id)
+        .maybeSingle();
+      if (data) {
+        existingReq = data;
+        if (data.status === 'Approved') approved = true;
+      }
+    } catch (_) {}
+  }
+
+  if (approved) {
+    isVerifiedDeveloper = true;
+    if (gate) gate.style.display = 'none';
+    if (wizard) wizard.style.display = 'block';
+    return true;
+  }
+
+  // Not verified yet -> show verification request gate
+  if (wizard) wizard.style.display = 'none';
+  if (gate) gate.style.display = 'block';
+
+  if (existingReq && existingReq.status === 'Pending') {
+    if (statusBox) {
+      statusBox.innerHTML = `<div style="padding:12px;border-radius:10px;background:rgba(59,130,246,0.14);border:1px solid rgba(59,130,246,0.45);color:#93c5fd;">⏳ <strong>Verification Pending:</strong> Your developer verification request for <strong>${escapeHtml(existingReq.developer_name)}</strong> is awaiting Admin approval.</div>`;
+    }
+    if (form) form.style.display = 'none';
+  } else if (existingReq && existingReq.status === 'Rejected') {
+    if (statusBox) {
+      statusBox.innerHTML = `<div style="padding:12px;border-radius:10px;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.45);color:#fca5a5;">❌ <strong>Request Rejected:</strong> ${escapeHtml(existingReq.rejection_reason || 'Please update your details and re-apply.')}</div>`;
+    }
+    if (form) form.style.display = 'grid';
+  } else {
+    if (statusBox) statusBox.innerHTML = '';
+    if (form) form.style.display = 'grid';
+  }
+  return false;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initGuruStoreShell('upload');
 
@@ -37,12 +103,38 @@ document.addEventListener('DOMContentLoaded', () => {
   setupAssetInputs();
   setupSubmit();
 
-  window.addEventListener('auth-state-changed', (e) => {
-    const notice = document.getElementById('upload-auth-notice');
-    if (notice) {
-      notice.style.display = e.detail?.user ? 'none' : 'block';
+  document.getElementById('dev-verify-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const user = AuthManager.currentUser;
+    if (!user) return;
+    const btn = document.getElementById('btn-request-dev-verify');
+    btn.disabled = true;
+    btn.textContent = 'Submitting Request...';
+    try {
+      const payload = {
+        user_id: user.id,
+        email: user.email || '',
+        developer_name: document.getElementById('dv-name').value.trim(),
+        website: document.getElementById('dv-website').value.trim() || null,
+        reason: document.getElementById('dv-reason').value.trim(),
+        status: 'Pending',
+        rejection_reason: null
+      };
+      const { error } = await supabase.from('developer_verifications').upsert([payload], { onConflict: 'user_id' });
+      if (error) throw error;
+      await checkDeveloperUploadAccess(user, AuthManager.currentProfile);
+    } catch (err) {
+      alert('Failed to submit verification request: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Request Upload Verification';
     }
   });
+
+  window.addEventListener('auth-state-changed', (e) => {
+    checkDeveloperUploadAccess(e.detail?.user, e.detail?.profile);
+  });
+  checkDeveloperUploadAccess(AuthManager.currentUser, AuthManager.currentProfile);
 });
 
 function showStep(step) {
@@ -271,9 +363,9 @@ function setupSubmit() {
   document.getElementById('btn-submit-app')?.addEventListener('click', async () => {
     const user = AuthManager.currentUser;
     const errEl = document.getElementById('wizard-error');
-    if (!user) {
+    if (!user || !isVerifiedDeveloper) {
       if (errEl) {
-        errEl.textContent = 'Please sign in to submit an application.';
+        errEl.textContent = 'Only logged-in and admin-verified developer accounts can upload APKs.';
         errEl.style.display = 'block';
       }
       return;

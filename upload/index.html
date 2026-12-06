@@ -24,10 +24,35 @@
     </div>
 
     <div id="upload-auth-notice" class="gs-panel" style="margin-bottom:20px; border-color:rgba(245,158,11,0.45); display:none;">
-      <strong>Sign-in Required:</strong> Please <a href="/login.html" style="color:var(--gs-accent); text-decoration:underline;">sign in</a> to submit an application and track its review status.
+      <strong>Sign-in Required:</strong> Please <a href="/login.html" style="color:var(--gs-accent); text-decoration:underline;">sign in</a> with an admin-verified developer account to submit an application.
     </div>
 
-    <div id="upload-wizard-container" class="gs-panel">
+    <div id="dev-verify-gate" class="gs-panel" style="margin-bottom:20px; display:none;">
+      <h2 style="margin:0 0 8px; font-size:1.25rem;">Developer Verification Required for APK Uploads</h2>
+      <p style="margin:0 0 16px; color:var(--gs-text-muted); font-size:0.9rem;">
+        To keep GuruStore safe, only <strong>logged-in and admin-verified developer accounts</strong> can upload APK files. Submit a verification request below — it will be sent directly to the GuruStore Admin Panel for approval.
+      </p>
+      <div id="dev-verify-status-box" style="margin-bottom:14px;"></div>
+      <form id="dev-verify-form" style="display:grid; gap:12px;">
+        <div>
+          <label class="gs-label" for="dv-name">Developer / Studio Name *</label>
+          <input type="text" id="dv-name" class="gs-input" required placeholder="e.g. HarshGuruJi Apps">
+        </div>
+        <div>
+          <label class="gs-label" for="dv-website">Website or GitHub (optional)</label>
+          <input type="url" id="dv-website" class="gs-input" placeholder="https://...">
+        </div>
+        <div>
+          <label class="gs-label" for="dv-reason">What apps do you plan to publish? *</label>
+          <textarea id="dv-reason" class="gs-textarea" rows="3" required placeholder="Briefly describe your Android apps or studio..."></textarea>
+        </div>
+        <div>
+          <button type="submit" id="btn-request-dev-verify" class="gs-btn-primary">Request Upload Verification</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="upload-wizard-container" class="gs-panel" style="display:none;">
       <!-- Step Indicators -->
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;">
         <span class="gs-badge" id="step-pill-1" style="padding:6px 12px; border:1px solid var(--gs-accent); color:var(--gs-accent); background:var(--gs-accent-soft);">1. App Info</span>

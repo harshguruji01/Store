@@ -38,6 +38,7 @@
   let reportsCache = [];
   let collectionsCache = [];
   let analysisCache = [];
+  let devVerifCache = [];
   let auditCache = [];
 
   function getSb() {
@@ -62,7 +63,7 @@
   async function loadAllData() {
     const sb = getSb();
     if (!sb) return;
-    const [aRes, dRes, dlLogRes, rRes, repRes, colRes, anRes, lRes] = await Promise.allSettled([
+    const [aRes, dRes, dlLogRes, rRes, repRes, colRes, anRes, dvRes, lRes] = await Promise.allSettled([
       sb.from('store_apps').select('*').order('created_at', { ascending: false }),
       sb.from('app_downloads').select('*').order('downloaded_at', { ascending: false }).limit(200),
       sb.from('download_delivery_logs').select('*').order('created_at', { ascending: false }).limit(200),
@@ -70,6 +71,7 @@
       sb.from('app_reports').select('*').order('created_at', { ascending: false }).limit(200),
       sb.from('store_collections').select('*').order('updated_at', { ascending: false }),
       sb.from('apk_analysis_reports').select('*').order('created_at', { ascending: false }).limit(200),
+      sb.from('developer_verifications').select('*').order('created_at', { ascending: false }).limit(200),
       sb.from('store_audit_logs').select('*').order('created_at', { ascending: false }).limit(200)
     ]);
     if (aRes.status === 'fulfilled' && Array.isArray(aRes.value.data)) appsCache = aRes.value.data;
@@ -79,6 +81,7 @@
     if (repRes.status === 'fulfilled' && Array.isArray(repRes.value.data)) reportsCache = repRes.value.data;
     if (colRes.status === 'fulfilled' && Array.isArray(colRes.value.data)) collectionsCache = colRes.value.data;
     if (anRes.status === 'fulfilled' && Array.isArray(anRes.value.data)) analysisCache = anRes.value.data;
+    if (dvRes.status === 'fulfilled' && Array.isArray(dvRes.value.data)) devVerifCache = dvRes.value.data;
     if (lRes.status === 'fulfilled' && Array.isArray(lRes.value.data)) auditCache = lRes.value.data;
   }
 
@@ -413,6 +416,76 @@
               const next = btn.dataset.cur !== 'true';
               await sb.from('store_apps').update({ download_enabled: next }).eq('id', btn.dataset.id);
               await logAudit(next ? 'enable_downloads' : 'disable_downloads', 'store_apps', btn.dataset.id, 'warning', { download_enabled: next });
+              await refreshAndRender();
+            });
+          });
+        }, 0);
+        break;
+      }
+
+      case 'developers': {
+        body.innerHTML = `
+          <div class="master-table-card">
+            <h4 style="padding:14px 14px 0; margin:0;">Developer Upload Verification Requests (${devVerifCache.length})</h4>
+            <table class="master-table">
+              <thead><tr><th>Developer / Email</th><th>Website</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                ${devVerifCache.length === 0
+                  ? '<tr><td colspan="5" style="text-align:center;padding:2rem;color:#94a3b8;">No developer verification requests yet.</td></tr>'
+                  : devVerifCache.map(dv => `
+                    <tr>
+                      <td><strong>${esc(dv.developer_name)}</strong><br><span style="font-size:0.75rem;color:#94a3b8;">${esc(dv.email)}</span></td>
+                      <td>${dv.website ? `<a href="${esc(dv.website)}" target="_blank" rel="noopener" style="color:#38bdf8;">Link</a>` : '—'}</td>
+                      <td style="font-size:0.82rem;">${esc(dv.reason)}</td>
+                      <td><span class="badge">${esc(dv.status)}</span></td>
+                      <td style="display:flex;gap:6px;">
+                        <button type="button" class="btn-action-primary gs-dv-act" data-id="${dv.id}" data-uid="${dv.user_id}" data-st="Approved" style="padding:4px 8px;font-size:0.75rem;">Approve</button>
+                        <button type="button" class="btn-action-danger gs-dv-act" data-id="${dv.id}" data-uid="${dv.user_id}" data-st="Rejected" style="padding:4px 8px;font-size:0.75rem;">Reject</button>
+                      </td>
+                    </tr>
+                  `).join('')
+                }
+              </tbody>
+            </table>
+          </div>
+        `;
+        setTimeout(() => {
+          body.querySelectorAll('.gs-dv-act').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const sb = getSb();
+              const st = btn.dataset.st;
+              let reason = null;
+              if (st === 'Rejected') {
+                reason = window.prompt('Reason for rejecting developer verification:');
+                if (!reason || !reason.trim()) return;
+              }
+              await sb.from('developer_verifications').update({
+                status: st,
+                rejection_reason: reason ? reason.trim() : null,
+                reviewed_at: new Date().toISOString()
+              }).eq('id', btn.dataset.id);
+
+              if (st === 'Approved' && btn.dataset.uid) {
+                try {
+                  await sb.from('profiles').update({ golden_tick: true }).eq('id', btn.dataset.uid);
+                  await sb.from('user_notifications').insert([{
+                    user_id: btn.dataset.uid,
+                    title: 'Developer Upload Access Approved',
+                    message: 'Your developer account is now verified. You can upload APKs on GuruStore.',
+                    type: 'success'
+                  }]);
+                } catch (_) {}
+              } else if (st === 'Rejected' && btn.dataset.uid) {
+                try {
+                  await sb.from('user_notifications').insert([{
+                    user_id: btn.dataset.uid,
+                    title: 'Developer Verification Rejected',
+                    message: `Your developer verification request was rejected: ${reason}`,
+                    type: 'error'
+                  }]);
+                } catch (_) {}
+              }
+              await logAudit('dev_verification_' + st.toLowerCase(), 'developer_verifications', btn.dataset.id, 'info', { user_id: btn.dataset.uid });
               await refreshAndRender();
             });
           });
