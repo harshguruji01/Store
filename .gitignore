@@ -1,4 +1,6 @@
-# Ignore local temporary/task files
+# Ignore local temporary/task files & secrets
+.env
+.env.*
 next imple.txt
 *.log
 .DS_Store

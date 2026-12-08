@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">GuruStore</string>
+    <string name="google_client_id" translatable="false">546060150405-tk6ufcr704pinbann0klao7rgugvj5ot.apps.googleusercontent.com</string>
 </resources>
